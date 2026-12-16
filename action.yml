@@ -40,10 +40,17 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Check for real commits since last LOC update
+    - name: Check for new commits on the default branch
       id: skip_check
       shell: bash
+      env:
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       run: |
+        if [ -n "$DEFAULT_BRANCH" ] && [ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]; then
+          echo "real_commits=0" >> "$GITHUB_OUTPUT"
+          echo "The graph shows $DEFAULT_BRANCH, and this is $GITHUB_REF, skipping"
+          exit 0
+        fi
         LAST_LOC=$(git log --all --oneline --grep="Update LOC graph" -1 --format="%H" 2>/dev/null || true)
         if [ -n "$LAST_LOC" ]; then
           REAL=$(git log "$LAST_LOC"..HEAD --oneline --invert-grep --grep="Update LOC graph" | wc -l | tr -d ' ')

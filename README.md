@@ -44,6 +44,8 @@ Use absolute URLs even though GitHub resolves relative paths: package registries
 
 In a private repository keep the relative paths `.github/loc-history-dark.svg`, `.github/loc-history-light.svg` and `.github/loc-history.svg`: `raw.githubusercontent.com` answers 404 without a token, while GitHub resolves relative paths with the viewer's access.
 
+The graph shows the default branch. On any other branch the action draws nothing and commits nothing, so a commit of its own never lands in a pull request's branch, where it would conflict with `main` and stop Dependabot from rebasing.
+
 ## Advanced Setup
 
 ```yaml
