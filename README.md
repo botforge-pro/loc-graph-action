@@ -44,6 +44,8 @@ Use absolute URLs even though GitHub resolves relative paths: package registries
 
 In a private repository keep the relative paths `.github/loc-history-dark.svg`, `.github/loc-history-light.svg` and `.github/loc-history.svg`: `raw.githubusercontent.com` answers 404 without a token, while GitHub resolves relative paths with the viewer's access.
 
+Run the workflow on a schedule, not on `push`: a run on every push spends CI minutes and adds a graph commit that everyone has to pull before their next push.
+
 The graph shows the default branch. On any other branch the action draws nothing and commits nothing, so a commit of its own never lands in a pull request's branch, where it would conflict with `main` and stop Dependabot from rebasing.
 
 ## Advanced Setup
@@ -52,16 +54,8 @@ The graph shows the default branch. On any other branch the action draws nothing
 name: LOC graph
 
 on:
-
-  # Trigger on every push (mostly for testing)
-  push:
-    branches: [ main, master ]
-  
-  # Trigger daily at midnight (recommended for active projects)
   schedule:
     - cron: '0 0 * * *'
-
-  # Allow manual triggering from the Actions tab
   workflow_dispatch:
 
 permissions:
