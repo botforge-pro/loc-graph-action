@@ -54,8 +54,12 @@ The graph shows the default branch. On any other branch the action draws nothing
 name: LOC graph
 
 on:
+
+  # Trigger daily at midnight (recommended for active projects)
   schedule:
     - cron: '0 0 * * *'
+
+  # Allow manual triggering from the Actions tab
   workflow_dispatch:
 
 permissions:
